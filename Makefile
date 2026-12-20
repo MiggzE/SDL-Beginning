@@ -2,7 +2,6 @@ CC=g++
 CFLAGS=-g
 
 SDLINCLUDE="C:\Users\Miguel\Code\SDL3-devel-3.4.22-mingw\SDL3-3.4.22\x86_64-w64-mingw32\include"
-SDLLIB="C:\Users\Miguel\Code\SDL3-devel-3.4.22-mingw\SDL3-3.4.22\x86_64-w64-mingw32\lib"
 
 OBJ=build/obj
 LIB=build/lib
@@ -16,7 +15,7 @@ OBJECTS=$(OBJ)/setup.o
 all: $(EXECUTABLES)
 
 clean: 
-	rm -rf build/obj $EXECUTABLES
+	rm -rf build/obj $(EXECUTABLES)
 
 $(OBJ):
 	mkdir -p $(OBJ)

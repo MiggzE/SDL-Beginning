@@ -1,0 +1,7 @@
+{
+    "C_Cpp.default.compilerPath": "C:/msys64/ucrt64/bin/g++.exe",
+    "C_Cpp.default.includePath": [    
+        "${workspaceFolder}/**",
+        "C:/Users/Miguel/Code/SDL3-devel-3.4.22-mingw/SDL3-3.4.22/x86_64-w64-mingw32/include"
+    ],
+}
