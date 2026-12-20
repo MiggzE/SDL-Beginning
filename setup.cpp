@@ -2,6 +2,11 @@
 #include<SDL3/SDL.h>
 using namespace std;
 
+void cleanup(SDL_Window *window){
+    SDL_DestroyWindow(window);
+    SDL_Quit();
+}
+
 int main(){
 
     printf("Initializing SDL.\n");
@@ -14,10 +19,15 @@ int main(){
 
     printf("SDL initialized.\n");
 
+    int width = 800;
+    int height = 600;
+
+    SDL_Window *window = SDL_CreateWindow("First Window", width, height, 0);
+
     printf("Quiting SDL.\n");
     
     /* Shutdown all subsystems */
-    SDL_Quit();
+    cleanup(window);
     
     printf("Quiting....\n");
 
