@@ -6,7 +6,7 @@ SDLINCLUDE="C:\Users\Miguel\Code\SDL3-devel-3.4.22-mingw\SDL3-3.4.22\x86_64-w64-
 OBJ=build/obj
 LIB=build/lib
 
-EXECUTABLES=setup
+EXECUTABLES=main
 OBJECTS=$(OBJ)/setup.o
 
 .PHONY:
@@ -23,5 +23,5 @@ $(OBJ):
 $(OBJ)/setup.o : setup.cpp | $(OBJ)
 	$(CC) $(CFLAGS) -I. -I$(SDLINCLUDE) -c setup.cpp -o $(OBJ)/setup.o 
 
-setup: $(OBJ)/setup.o 
-	$(CC) $(CFLAGS) -L$(LIB) $(OBJ)/setup.o -o setup -lSDL3
+main: $(OBJ)/setup.o 
+	$(CC) $(CFLAGS) -L$(LIB) $(OBJ)/setup.o -o main -lSDL3
