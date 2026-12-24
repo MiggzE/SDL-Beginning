@@ -14,21 +14,30 @@ void cleanup(SDLState state){
 }
 
 int main(){
-
-    SDLState state; 
-
     printf("Initializing SDL.\n");
-    
-    /* Initialize defaults, Video and Audio */
     if((SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO)==-1)) { 
         printf("Could not initialize SDL: %s.\n", SDL_GetError());
         exit(-1);
     }
 
+    int width;
+    int height;
+    SDLState state; 
+    SDL_DisplayID display = SDL_GetPrimaryDisplay();
+    const SDL_DisplayMode *mode = SDL_GetCurrentDisplayMode(display);
+    float speedMulti;
+
     printf("SDL initialized.\n");
 
-    int width = 800;
-    int height = 600;
+    if(mode != nullptr){
+        width = mode->w;
+        height = mode->h;
+    }
+    else{
+        printf("no display\n");
+        return 0;
+    }
+    speedMulti = 0.5;
 
     state.window = SDL_CreateWindow("First Window", width, height, 0);
 
@@ -46,6 +55,9 @@ int main(){
         return 1; 
     }
 
+    SDL_FRect rect = {100, 100, 100, 100};
+    const bool *keystates = SDL_GetKeyboardState(NULL);
+
     bool running = true; 
     while(running){
         SDL_Event event{0};
@@ -56,11 +68,27 @@ int main(){
                     break; 
                 }
             }
-            SDL_SetRenderDrawColor(state.renderer,255,255,255,255);
-            SDL_RenderClear(state.renderer);
-
-            SDL_RenderPresent(state.renderer);
         }
+        SDL_SetRenderDrawColor(state.renderer, 255, 255, 255, 255);
+        SDL_RenderClear(state.renderer);
+        SDL_SetRenderDrawColor(state.renderer, 255, 0, 0, 255);
+        SDL_RenderFillRect(state.renderer, &rect);
+        if(keystates[SDL_SCANCODE_A]){
+            rect.x -= 1 * speedMulti;
+        }
+        if(keystates[SDL_SCANCODE_D]){
+            rect.x += 1 * speedMulti;
+        }
+        if(keystates[SDL_SCANCODE_W]){
+            rect.y -= 1 * speedMulti;
+        }
+        if(keystates[SDL_SCANCODE_S]){
+            rect.y += 1 * speedMulti;
+        }
+
+
+
+        SDL_RenderPresent(state.renderer);
     }
 
     printf("Quiting SDL.\n");
